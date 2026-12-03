@@ -1,0 +1,45 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: app/Dockerfile
+    container_name: la_pasta_app
+    command: streamlit run la_pasta_login.py --server.port=8501 --server.address=0.0.0.0 --server.headless=true
+    ports:
+      - "8501:8501"
+      - "8502:8501"
+    volumes:
+      - ./app:/app
+    networks:
+      - delivery_net
+    restart: always
+
+  web:
+    image: nginx:alpine
+    container_name: la_pasta_web
+    ports:
+      - "80:80"
+      - "8080:80"
+    volumes:
+      - ./web:/usr/share/nginx/html:ro
+    networks:
+      - delivery_net
+    restart: always
+
+  dns:
+    image: jpillora/dnsmasq
+    container_name: la_pasta_dns
+    cap_add:
+      - NET_ADMIN
+    ports:
+      - "53:53/udp"
+      - "53:53/tcp"
+    volumes:
+      - ./dns/dnsmasq.conf:/etc/dnsmasq.conf:ro
+    networks:
+      - delivery_net
+    restart: always
+
+networks:
+  delivery_net:
+    driver: bridge

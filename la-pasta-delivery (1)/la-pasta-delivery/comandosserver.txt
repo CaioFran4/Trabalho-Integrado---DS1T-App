@@ -1,0 +1,49 @@
+    1  apt update && apt install -y sudo
+    2  usermod -aG sudo debian
+    3  exit
+    4  reboot
+    5  apt update && apt install -y docker.io docker-compose-v2
+    6  apt update && apt install -y docker.io docker-compose
+    7  systemctl stop systemd-resolved 2>/dev/null ||true
+    8  systemctl stop systemd-resolved 2>/dev/null || true
+    9  system disable systemd-resolved 2>/dev/null || true
+   10  systemctl disable systemd-resolved 2>/dev/null || true
+   11  systemctl enable docker
+   12  ls
+   13  exit
+   14  cd /home/debian
+   15  cd Documentos/
+   16  cd la-pasta-delivery/
+   17  docker-compose up -d --build
+   18  docker ps -a
+   19  systemctl enable docker
+   20  docker ps
+   21  hostname -I
+   22  nano dns/dnsmasq.cof
+   23  nano dns/dnsmasq.conf
+   24  docker restart la_pasta_dns
+   25  mv "web/css´s" web/css
+   26  ls -la web/ && grep -i "css" web/index.html
+   27  sed -i "s/css's/css_s/g" web/index.html
+   28  sed -i "s/img's/img_s/g" web/index.html
+   29  docker ps -a
+   30  cd ~
+   31  ls
+   32  ls -l
+   33  cd Documentos
+   34  cd /home/debian
+   35  cd Documentos
+   36  cd la-pasta-delivery/
+   37  docker compose up -d
+   38  docker ps
+   39  curl -I http://localhost:8080
+   40  wget -S --spider http://localhost:8080
+   41  wget -S --spider http://localhost:8501
+   42  ip -br a
+   43  docker ps -a
+   44  docker ps -a
+   45  docker ps -a && docker logs la_pasta_dns
+   46  sudo systemctl stop systemd-resolved && docker restart la_pasta_dns
+   47  docker ps -a
+   48  touch comandosserver.txt
+   49  history > comandosserver.txt 
